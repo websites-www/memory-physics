@@ -112,7 +112,6 @@
   }
   .field input:focus { border-color: #ffd700; }
 
-  /* СЕТЕВАЯ СЕКЦИЯ */
   .net-section { background: rgba(0,0,0,0.25); border: 1px solid var(--setup-border); border-radius: 12px; padding: 12px; margin-bottom: 14px; }
   .net-section h3 { font-size: 0.85rem; margin-bottom: 10px; color: #4ecdc4; text-align: center; }
   .net-row { display: flex; gap: 8px; margin-bottom: 8px; }
@@ -385,9 +384,9 @@
 <body>
 
 <div class="top-icons">
-  <button class="icon-btn" id="musicBtn" onclick="toggleMusic()" title="Музыка">🎵</button>
-  <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Тема">🌙</button>
-  <button class="icon-btn" id="lbBtn" onclick="toggleLeaderboard()" title="Лидеры">🏆</button>
+  <button class="icon-btn" id="musicBtn" onclick="window.toggleMusic()" title="Музыка">🎵</button>
+  <button class="icon-btn" id="themeBtn" onclick="window.toggleTheme()" title="Тема">🌙</button>
+  <button class="icon-btn" id="lbBtn" onclick="window.toggleLeaderboard()" title="Лидеры">🏆</button>
 </div>
 
 <h1>⚡ Мемори: Физика ⚡</h1>
@@ -400,20 +399,20 @@
     <h3>🌐 Сетевая игра (P2P · 2–4 игрока)</h3>
     <div class="net-row">
       <input type="text" id="roomCodeInput" maxlength="12" placeholder="КОД КОМНАТЫ" value="">
-      <button class="net-btn create" id="createRoomBtn" onclick="createRoom()">Создать</button>
-      <button class="net-btn join" id="joinRoomBtn" onclick="joinRoom()">Войти</button>
+      <button class="net-btn create" id="createRoomBtn" onclick="window.createRoom()">Создать</button>
+      <button class="net-btn join" id="joinRoomBtn" onclick="window.joinRoom()">Войти</button>
     </div>
-    <div class="net-status" id="netStatus">Не подключено</div>
+    <div class="net-status" id="netStatus">⏳ Загрузка сетевого модуля...</div>
     <div class="net-players" id="netPlayers"></div>
   </div>
 
   <div class="field">
     <label>Количество игроков / команд (хост задаёт для всех)</label>
     <div class="player-count">
-      <button type="button" id="btn-1" onclick="setPlayerCount(1)">👤 1</button>
-      <button type="button" id="btn-2" class="active" onclick="setPlayerCount(2)">👥 2</button>
-      <button type="button" id="btn-3" onclick="setPlayerCount(3)">👥 3</button>
-      <button type="button" id="btn-4" onclick="setPlayerCount(4)">👥 4</button>
+      <button type="button" id="btn-1" onclick="window.setPlayerCount(1)">👤 1</button>
+      <button type="button" id="btn-2" class="active" onclick="window.setPlayerCount(2)">👥 2</button>
+      <button type="button" id="btn-3" onclick="window.setPlayerCount(3)">👥 3</button>
+      <button type="button" id="btn-4" onclick="window.setPlayerCount(4)">👥 4</button>
     </div>
   </div>
 
@@ -427,80 +426,36 @@
   <div class="field">
     <label>Режим игры</label>
     <div class="mode-grid" id="modeGrid">
-      <div class="mode-card selected" data-mode="classic">
-        <span class="mode-icon">🎴</span>
-        <div class="mode-title">Классика</div>
-        <div class="mode-desc">Обычные правила</div>
-      </div>
-      <div class="mode-card" data-mode="speedrun">
-        <span class="mode-icon">⏱️</span>
-        <div class="mode-title">На время</div>
-        <div class="mode-desc">60 сек, +3 за пару</div>
-      </div>
-      <div class="mode-card" data-mode="memory">
-        <span class="mode-icon">🧠</span>
-        <div class="mode-title">Запоминание</div>
-        <div class="mode-desc">3 сек на просмотр</div>
-      </div>
-      <div class="mode-card" data-mode="findformula">
-        <span class="mode-icon">🎯</span>
-        <div class="mode-title">Найди формулу</div>
-        <div class="mode-desc">Только нужная пара</div>
-      </div>
-      <div class="mode-card" data-mode="team">
-        <span class="mode-icon">🤝</span>
-        <div class="mode-title">Командный</div>
-        <div class="mode-desc">2 на 2</div>
-      </div>
+      <div class="mode-card selected" data-mode="classic"><span class="mode-icon">🎴</span><div class="mode-title">Классика</div><div class="mode-desc">Обычные правила</div></div>
+      <div class="mode-card" data-mode="speedrun"><span class="mode-icon">⏱️</span><div class="mode-title">На время</div><div class="mode-desc">60 сек, +3 за пару</div></div>
+      <div class="mode-card" data-mode="memory"><span class="mode-icon">🧠</span><div class="mode-title">Запоминание</div><div class="mode-desc">3 сек на просмотр</div></div>
+      <div class="mode-card" data-mode="findformula"><span class="mode-icon">🎯</span><div class="mode-title">Найди формулу</div><div class="mode-desc">Только нужная пара</div></div>
+      <div class="mode-card" data-mode="team"><span class="mode-icon">🤝</span><div class="mode-title">Командный</div><div class="mode-desc">2 на 2</div></div>
     </div>
   </div>
 
   <div class="field">
     <label>Тема игры</label>
     <div class="theme-grid" id="themeGrid">
-      <div class="theme-card selected" data-theme="forces">
-        <span class="icon">⚡</span>
-        <div class="title">Физические силы</div>
-        <div class="count">8 пар</div>
-      </div>
-      <div class="theme-card" data-theme="kinematics">
-        <span class="icon">🏃</span>
-        <div class="title">Кинематика</div>
-        <div class="count">8 пар</div>
-      </div>
-      <div class="theme-card" data-theme="dynamics">
-        <span class="icon">🎯</span>
-        <div class="title">Динамика</div>
-        <div class="count">8 пар</div>
-      </div>
-      <div class="theme-card" data-theme="electricity">
-        <span class="icon">🔌</span>
-        <div class="title">Электричество</div>
-        <div class="count">8 пар</div>
-      </div>
-      <div class="theme-card" data-theme="optics">
-        <span class="icon">🌈</span>
-        <div class="title">Оптика</div>
-        <div class="count">8 пар</div>
-      </div>
-      <div class="theme-card big" data-theme="big">
-        <span class="icon">🎲</span>
-        <div class="title">Большая игра</div>
-        <div class="count">40 пар · все темы</div>
-      </div>
+      <div class="theme-card selected" data-theme="forces"><span class="icon">⚡</span><div class="title">Физические силы</div><div class="count">8 пар</div></div>
+      <div class="theme-card" data-theme="kinematics"><span class="icon">🏃</span><div class="title">Кинематика</div><div class="count">8 пар</div></div>
+      <div class="theme-card" data-theme="dynamics"><span class="icon">🎯</span><div class="title">Динамика</div><div class="count">8 пар</div></div>
+      <div class="theme-card" data-theme="electricity"><span class="icon">🔌</span><div class="title">Электричество</div><div class="count">8 пар</div></div>
+      <div class="theme-card" data-theme="optics"><span class="icon">🌈</span><div class="title">Оптика</div><div class="count">8 пар</div></div>
+      <div class="theme-card big" data-theme="big"><span class="icon">🎲</span><div class="title">Большая игра</div><div class="count">40 пар · все темы</div></div>
     </div>
   </div>
 
   <div class="field">
     <label>Звук</label>
-    <button type="button" class="sound-btn on" id="soundBtn" onclick="toggleSound()">
+    <button type="button" class="sound-btn on" id="soundBtn" onclick="window.toggleSound()">
       <span class="sound-icon" id="soundIcon">🔊</span>
       <span class="sound-label">Звуковые эффекты</span>
       <span class="sound-status" id="soundStatus">ВКЛ</span>
     </button>
   </div>
 
-  <button class="start-btn" onclick="startGame()">🚀 Начать игру</button>
+  <button class="start-btn" onclick="window.startGame()">🚀 Начать игру</button>
 </div>
 
 <div class="leaderboard hidden" id="leaderboard">
@@ -514,7 +469,7 @@
     <button data-filter="team">Командный</button>
   </div>
   <div id="lbContent"></div>
-  <button class="btn-secondary lb-back-btn" onclick="toggleLeaderboard()">← Назад</button>
+  <button class="btn-secondary lb-back-btn" onclick="window.toggleLeaderboard()">← Назад</button>
 </div>
 
 <div class="game hidden" id="game">
@@ -528,9 +483,7 @@
 
     <div class="turn-banner c1" id="turnBanner">Ход Игрока 1</div>
 
-    <div class="target-panel" id="targetPanel" style="display:none">
-      🎯 Найди формулу: <span class="target-name" id="targetName">—</span>
-    </div>
+    <div class="target-panel" id="targetPanel" style="display:none">🎯 Найди формулу: <span class="target-name" id="targetName">—</span></div>
 
     <div class="stats-bar">
       <span>Ходы: <b id="moves">0</b></span>
@@ -539,8 +492,8 @@
     </div>
 
     <div class="controls">
-      <button class="btn-secondary" onclick="backToSetup()">⚙️ Настройки</button>
-      <button onclick="startGame()">🔄 Новая игра</button>
+      <button class="btn-secondary" onclick="window.backToSetup()">⚙️ Настройки</button>
+      <button onclick="window.startGame()">🔄 Новая игра</button>
     </div>
   </div>
 
@@ -559,28 +512,72 @@
   <div class="win-box">
     <h2 id="winTitle">🎉 Победа!</h2>
     <div class="final" id="winFinal"></div>
-    <button onclick="startGame()">Играть снова</button>
-    <button class="btn-secondary" onclick="backToSetup()">В настройки</button>
+    <button onclick="window.startGame()">Играть снова</button>
+    <button class="btn-secondary" onclick="window.backToSetup()">В настройки</button>
   </div>
 </div>
 
 <script type="module">
   // ============================================================
-  // TRYSTERO — НАДЁЖНАЯ СЕТЕВАЯ ИГРА (ХОСТ-АВТОРИТЕТ)
+  // 1. ЗАГРУЗКА TRYSTERO С FALLBACK
   // ============================================================
-  import { joinRoom } from 'https://esm.run/trystero';
+  let joinRoom = null;
+  const CDNS = [
+    'https://esm.run/trystero',
+    'https://cdn.jsdelivr.net/npm/trystero@0.21/+esm',
+    'https://unpkg.com/trystero@0.21/dist/trystero.min.js'
+  ];
 
+  async function loadTrystero() {
+    for (const url of CDNS) {
+      try {
+        console.log('⏳ Пробую загрузить Trystero с', url);
+        const mod = await import(url);
+        if (mod.joinRoom) {
+          joinRoom = mod.joinRoom;
+          console.log('✅ Trystero загружен с', url);
+          return true;
+        }
+      } catch (e) {
+        console.warn('⚠️ Не удалось загрузить с', url, '—', e.message);
+      }
+    }
+    return false;
+  }
+
+  const statusEl = document.getElementById('netStatus');
+  const loaded = await loadTrystero();
+  if (loaded) {
+    statusEl.textContent = '✅ Сетевой модуль готов. Введите код комнаты.';
+    statusEl.className = 'net-status connected';
+  } else {
+    statusEl.textContent = '❌ Не удалось загрузить сетевой модуль. Проверьте интернет.';
+    statusEl.className = 'net-status error';
+    console.error('❌ Trystero не загружен ни с одного CDN');
+  }
+
+  // Предупреждение, если открыто через file://
+  if (location.protocol === 'file:') {
+    console.warn('⚠️ Вы открыли файл через file://. Сетевая игра может не работать. Запустите локальный сервер.');
+    const warn = document.createElement('div');
+    warn.style.cssText = 'position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#ff4b8b;color:#fff;padding:8px 16px;border-radius:10px;font-size:0.8rem;z-index:999;max-width:90vw;text-align:center;';
+    warn.textContent = '⚠️ Открыто через file:// — сетевая игра может не работать. Используйте локальный сервер.';
+    document.body.appendChild(warn);
+    setTimeout(() => warn.remove(), 6000);
+  }
+
+  // ============================================================
+  // 2. СЕТЕВАЯ ИГРА (ХОСТ-АВТОРИТЕТ)
+  // ============================================================
   const APP_ID = 'memori-physics.example.com';
 
   let room = null;
   let isHost = false;
   let myUserId = null;
-  let myPlayerIndex = 0;        // индекс игрока в комнате (0..3)
-  let netGameState = null;      // makeState — хост пишет, клиенты читают
-  let sendFlipAction = null;    // makeAction — клиент → хост
-  let sendHostStateAction = null; // makeAction — хост → клиенты (дублирует state)
+  let netGameState = null;
+  let sendFlipAction = null;
+  let sendHostStateAction = null;
   let netConnected = false;
-  let peerUserIds = [];         // список userId в комнате (для назначения индексов)
 
   function updateNetStatus(text, cls) {
     const el = document.getElementById('netStatus');
@@ -597,7 +594,10 @@
   }
 
   async function createRoom() {
+    console.log('🔵 createRoom вызвана');
+    if (!joinRoom) { updateNetStatus('❌ Сетевой модуль не загружен', 'error'); return; }
     const code = document.getElementById('roomCodeInput').value.trim().toUpperCase();
+    console.log('🔵 Код комнаты:', code);
     if (!code) { updateNetStatus('Введите код комнаты', 'error'); return; }
     if (room) { try { room.leave(); } catch(e) {} room = null; }
 
@@ -606,24 +606,19 @@
       room = joinRoom({ appId: APP_ID, maxUsers: 4 }, code);
       const self = await room.getSelf();
       myUserId = self.userId;
-      myPlayerIndex = 0;
 
-      // Хост создаёт общее состояние
       netGameState = room.makeState('game', null);
 
-      // Действие для клиентов: «перевернуть карточку»
       sendFlipAction = room.makeAction('flip');
       sendFlipAction.onMessage((data, { userId }) => {
         if (isHost) handleClientFlip(data, userId);
       });
 
-      // Действие для хоста: «опубликовать состояние» (дублирует makeState для надёжности)
       sendHostStateAction = room.makeAction('host-state');
       sendHostStateAction.onMessage((data, { userId }) => {
         if (!isHost) applyNetState(data);
       });
 
-      // Слушаем изменения makeState (на случай, если клиент пропустил action)
       netGameState.onChange((state, { userId }) => {
         if (!isHost && state) applyNetState(state);
       });
@@ -631,17 +626,12 @@
       room.onUserJoin(({ userId }) => {
         updateNetPlayers();
         updateNetStatus(`✅ Подключено: ${Object.keys(room.getPeers()).length + 1} игрок(ов)`, 'connected');
-        // Если игра уже идёт — отправить состояние новому игроку
-        if (netGameState && netGameState.get()) {
-          setTimeout(() => publishNetState(), 300);
-        }
+        if (netGameState && netGameState.get()) setTimeout(() => publishNetState(), 300);
       });
 
       room.onUserLeave(({ userId }) => {
         updateNetPlayers();
-        if (Object.keys(room.getPeers()).length === 0) {
-          updateNetStatus('Ожидание игроков...', 'waiting');
-        }
+        if (Object.keys(room.getPeers()).length === 0) updateNetStatus('Ожидание игроков...', 'waiting');
       });
 
       room.onError((err) => {
@@ -652,14 +642,19 @@
       netConnected = true;
       updateNetStatus('✅ Комната создана. Ожидание игроков...', 'connected');
       updateNetPlayers();
+      console.log('✅ Комната создана:', code);
 
     } catch (e) {
+      console.error('❌ Ошибка создания комнаты:', e);
       updateNetStatus('Ошибка создания: ' + e.message, 'error');
     }
   }
 
-  async function joinRoom() {
+  async function joinRoomFn() {
+    console.log('🔵 joinRoom вызвана');
+    if (!joinRoom) { updateNetStatus('❌ Сетевой модуль не загружен', 'error'); return; }
     const code = document.getElementById('roomCodeInput').value.trim().toUpperCase();
+    console.log('🔵 Код комнаты:', code);
     if (!code) { updateNetStatus('Введите код комнаты', 'error'); return; }
     if (room) { try { room.leave(); } catch(e) {} room = null; }
 
@@ -671,19 +666,14 @@
 
       netGameState = room.makeState('game', null);
 
-      // Клиент отправляет действия хосту
       sendFlipAction = room.makeAction('flip');
-      sendFlipAction.onMessage((data, { userId }) => {
-        // Клиент не обрабатывает чужие flip — только хост
-      });
+      sendFlipAction.onMessage(() => {});
 
-      // Клиент слушает host-state
       sendHostStateAction = room.makeAction('host-state');
       sendHostStateAction.onMessage((data, { userId }) => {
         if (!isHost) applyNetState(data);
       });
 
-      // Клиент слушает makeState
       netGameState.onChange((state, { userId }) => {
         if (state) applyNetState(state);
       });
@@ -693,9 +683,7 @@
         updateNetStatus(`✅ Подключено: ${Object.keys(room.getPeers()).length + 1} игрок(ов)`, 'connected');
       });
 
-      room.onUserLeave(({ userId }) => {
-        updateNetPlayers();
-      });
+      room.onUserLeave(({ userId }) => { updateNetPlayers(); });
 
       room.onError((err) => {
         if (err.code === 'room-full') updateNetStatus('Комната заполнена', 'error');
@@ -705,14 +693,16 @@
       netConnected = true;
       updateNetStatus('✅ Подключение к комнате...', 'connected');
       updateNetPlayers();
+      console.log('✅ Подключились к комнате:', code);
 
     } catch (e) {
+      console.error('❌ Ошибка входа:', e);
       updateNetStatus('Ошибка входа: ' + e.message, 'error');
     }
   }
 
   // ============================================================
-  // СИНХРОНИЗАЦИЯ (ХОСТ-АВТОРИТЕТ)
+  // 3. СИНХРОНИЗАЦИЯ
   // ============================================================
   function publishNetState() {
     if (!isHost || !netGameState) return;
@@ -730,42 +720,25 @@
     }));
 
     const state = {
-      cards: cards,
-      currentPlayer: currentPlayer,
-      scores: [...scores],
-      matchedPairs: matchedPairs,
-      moves: moves,
-      totalPairs: totalPairs,
-      themeKey: currentThemeKey,
-      mode: currentMode,
-      playerCount: playerCount,
-      playerNames: [...playerNames],
-      targetPairId: targetPairId,
-      speedrunTime: speedrunTime,
-      seconds: seconds,
+      cards, currentPlayer, scores: [...scores],
+      matchedPairs, moves, totalPairs,
+      themeKey: currentThemeKey, mode: currentMode,
+      playerCount, playerNames: [...playerNames],
+      targetPairId, speedrunTime, seconds,
       timestamp: Date.now()
     };
 
-    // Публикуем через makeState
     netGameState.set(state);
-
-    // Дублируем через action для надёжности (если makeState потеряется)
-    if (sendHostStateAction) {
-      sendHostStateAction.send(state).catch(() => {});
-    }
+    if (sendHostStateAction) sendHostStateAction.send(state).catch(() => {});
   }
 
   function applyNetState(state) {
     if (isHost) return;
     if (!state || !state.cards) return;
 
-    // Применяем счёт
     scores = state.scores || [0,0,0,0];
-    for (let i = 0; i < 4; i++) {
-      if (scoreEls[i]) scoreEls[i].textContent = scores[i] || 0;
-    }
+    for (let i = 0; i < 4; i++) if (scoreEls[i]) scoreEls[i].textContent = scores[i] || 0;
 
-    // Применяем ход и статистику
     currentPlayer = state.currentPlayer || 0;
     matchedPairs = state.matchedPairs || 0;
     moves = state.moves || 0;
@@ -775,7 +748,6 @@
     if (pairsEl) pairsEl.textContent = matchedPairs;
     if (pairsTotalEl) pairsTotalEl.textContent = totalPairs;
 
-    // Применяем карточки
     const cards = board.querySelectorAll('.card');
     if (state.cards && state.cards.length === cards.length) {
       state.cards.forEach((cs, i) => {
@@ -791,7 +763,6 @@
       });
     }
 
-    // Применяем UI хода
     updateTurnUI();
   }
 
@@ -804,27 +775,22 @@
     if (!el) return;
     if (el.classList.contains('flipped') || el.classList.contains('matched')) return;
 
-    // Клиент перевернул карточку — выполняем локально
     el.classList.add('flipped');
     SFX.flip();
 
-    if (!firstCard) {
-      firstCard = el;
-    } else {
+    if (!firstCard) { firstCard = el; }
+    else {
       secondCard = el;
       moves++;
       movesEl.textContent = moves;
-
       if (currentMode === 'findformula') checkMatchFindFormula();
       else checkMatch();
-
-      // Публикуем состояние после проверки
       setTimeout(() => publishNetState(), 50);
     }
   }
 
   // ============================================================
-  // ДАННЫЕ ТЕМ
+  // 4. ДАННЫЕ ТЕМ
   // ============================================================
   const THEMES = {
     forces: { label: "Физические силы", pairs: [
@@ -888,7 +854,7 @@
   }
 
   // ============================================================
-  // ЗВУК
+  // 5. ЗВУК
   // ============================================================
   let audioCtx = null;
   let soundEnabled = true;
@@ -984,7 +950,7 @@
   }
 
   // ============================================================
-  // ТЕМА
+  // 6. ТЕМА
   // ============================================================
   let isLightTheme = false;
   function toggleTheme() {
@@ -1004,7 +970,7 @@
   } catch(e) {}
 
   // ============================================================
-  // ЭЛЕМЕНТЫ
+  // 7. ЭЛЕМЕНТЫ
   // ============================================================
   const setup = document.getElementById('setup');
   const game = document.getElementById('game');
@@ -1035,7 +1001,7 @@
   const PLAYER_EMOJIS = ['🔴', '🔵', '🟡', '🟢'];
 
   // ============================================================
-  // СОСТОЯНИЕ
+  // 8. СОСТОЯНИЕ
   // ============================================================
   let playerCount = 2;
   let playerNames = ["Игрок 1", "Игрок 2", "Игрок 3", "Игрок 4"];
@@ -1055,7 +1021,7 @@
   let targetPairId = null;
 
   // ============================================================
-  // ВЫБОР ТЕМЫ И РЕЖИМА
+  // 9. ВЫБОР ТЕМЫ И РЕЖИМА
   // ============================================================
   themeCards.forEach(card => {
     card.addEventListener('click', () => {
@@ -1076,7 +1042,7 @@
   });
 
   // ============================================================
-  // НАСТРОЙКА
+  // 10. НАСТРОЙКА
   // ============================================================
   function setPlayerCount(n) {
     playerCount = n;
@@ -1097,7 +1063,7 @@
   }
 
   // ============================================================
-  // РАСЧЁТ ПОЛЯ
+  // 11. РАСЧЁТ ПОЛЯ
   // ============================================================
   function layoutBoard(count) {
     let cols;
@@ -1159,12 +1125,11 @@
   });
 
   // ============================================================
-  // СТАРТ ИГРЫ
+  // 12. СТАРТ ИГРЫ
   // ============================================================
   function startGame() {
     initAudio();
 
-    // Хост задаёт настройки; клиенты используют то, что пришло в состоянии
     if (isHost || !netConnected) {
       for (let i = 1; i <= 4; i++) {
         if (document.getElementById('btn-' + i).classList.contains('active')) playerCount = i;
@@ -1297,9 +1262,7 @@
       requestAnimationFrame(() => layoutBoard(cards.length));
     });
 
-    if (currentMode === 'memory') {
-      showAllCardsForMemory();
-    }
+    if (currentMode === 'memory') showAllCardsForMemory();
 
     if (currentMode === 'findformula') {
       targetPanel.style.display = 'block';
@@ -1308,14 +1271,11 @@
       targetPanel.style.display = 'none';
     }
 
-    // Хост публикует начальное состояние
-    if (isHost && netConnected) {
-      setTimeout(() => publishNetState(), 500);
-    }
+    if (isHost && netConnected) setTimeout(() => publishNetState(), 500);
   }
 
   // ============================================================
-  // 3D TILT
+  // 13. 3D TILT
   // ============================================================
   function handleTilt(e) {
     if (this.classList.contains('matched') || this.classList.contains('flipped')) return;
@@ -1336,7 +1296,7 @@
   }
 
   // ============================================================
-  // РЕЖИМ «ЗАПОМИНАНИЕ»
+  // 14. ЗАПОМИНАНИЕ
   // ============================================================
   function showAllCardsForMemory() {
     lockBoard = true;
@@ -1352,9 +1312,7 @@
         turnBanner.textContent = `🧠 Запоминайте! ${countdown}…`;
       } else {
         clearInterval(memInterval);
-        allCards.forEach(c => {
-          if (!c.classList.contains('matched')) c.classList.remove('flipped');
-        });
+        allCards.forEach(c => { if (!c.classList.contains('matched')) c.classList.remove('flipped'); });
         lockBoard = false;
         updateTurnUI();
         SFX.turn();
@@ -1363,7 +1321,7 @@
   }
 
   // ============================================================
-  // РЕЖИМ «НАЙДИ ФОРМУЛУ»
+  // 15. НАЙДИ ФОРМУЛУ
   // ============================================================
   function nextTarget() {
     const unmatched = activePairsData.filter((p, idx) => {
@@ -1377,23 +1335,21 @@
   }
 
   // ============================================================
-  // ИГРОВАЯ ЛОГИКА
+  // 16. ИГРОВАЯ ЛОГИКА
   // ============================================================
   function flipCard(cardEl) {
     if (lockBoard) return;
     if (cardEl.classList.contains('flipped') || cardEl.classList.contains('matched')) return;
     if (cardEl === firstCard) return;
 
-    // Если это клиент в сетевой игре — отправляем действие хосту
     if (netConnected && !isHost) {
       if (sendFlipAction) {
         const idx = parseInt(cardEl.dataset.index);
         sendFlipAction.send({ cardIndex: idx }).catch(() => {});
       }
-      return; // хост сам перевернёт и опубликует состояние
+      return;
     }
 
-    // Локальная игра или хост — переворачиваем сами
     cardEl.classList.add('flipped');
     SFX.flip();
 
@@ -1406,10 +1362,7 @@
     if (currentMode === 'findformula') checkMatchFindFormula();
     else checkMatch();
 
-    // Хост публикует состояние после проверки
-    if (isHost && netConnected) {
-      setTimeout(() => publishNetState(), 50);
-    }
+    if (isHost && netConnected) setTimeout(() => publishNetState(), 50);
   }
 
   function checkMatchFindFormula() {
@@ -1664,7 +1617,7 @@
   }
 
   function showWin() {
-    if (!isHost && netConnected) return; // клиенты не показывают окно победы — его показывает хост
+    if (!isHost && netConnected) return;
     SFX.win();
     showVictoryEffects();
 
@@ -1715,7 +1668,7 @@
   }
 
   // ============================================================
-  // РЕКОРДЫ
+  // 17. РЕКОРДЫ
   // ============================================================
   function getRecords() {
     try { return JSON.parse(localStorage.getItem('memori_records') || '[]'); }
@@ -1792,7 +1745,7 @@
   });
 
   // ============================================================
-  // UI
+  // 18. UI
   // ============================================================
   function updateTurnUI() {
     playerEls.forEach((el, i) => el.classList.toggle('active', i === currentPlayer && i < playerCount));
@@ -1810,7 +1763,22 @@
   }
 
   // ============================================================
-  // ЗАПУСК
+  // 19. ЭКСПОРТ ФУНКЦИЙ В WINDOW (КРИТИЧНО ДЛЯ ONCLICK!)
+  // ============================================================
+  window.createRoom = createRoom;
+  window.joinRoom = joinRoomFn;
+  window.startGame = startGame;
+  window.toggleSound = toggleSound;
+  window.toggleMusic = toggleMusic;
+  window.toggleTheme = toggleTheme;
+  window.toggleLeaderboard = toggleLeaderboard;
+  window.setPlayerCount = setPlayerCount;
+  window.backToSetup = backToSetup;
+
+  console.log('✅ Все функции экспортированы в window');
+
+  // ============================================================
+  // 20. ЗАПУСК
   // ============================================================
   setPlayerCount(2);
 
